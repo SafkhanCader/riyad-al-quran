@@ -8,20 +8,20 @@
 
 [[redirects]]
   from = "/api/*"
-  to = "https://YOUR-APP.up.railway.app/api/:splat"
+  to = "https://riyad-al-quran-production.up.railway.app/api/:splat"
   status = 200
   force = true
   signed = "API_SIGNATURE_TOKEN"
 
 [[redirects]]
   from = "/uploads/*"
-  to = "https://YOUR-APP.up.railway.app/uploads/:splat"
+  to = "https://riyad-al-quran-production.up.railway.app/uploads/:splat"
   status = 200
   force = true
 
 [[redirects]]
   from = "/sitemap.xml"
-  to = "https://YOUR-APP.up.railway.app/api/sitemap.xml"
+  to = "https://riyad-al-quran-production.up.railway.app/api/sitemap.xml"
   status = 200
   force = true
 
