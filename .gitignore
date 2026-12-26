@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/riyad.db*
+backend/uploads/
+backend/outbox/
+node_modules/
+dist/
+.DS_Store
