@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Courtyard palette. Light is the riyad at noon, dark is the same garden at night. */
+:root {
+  --ground: #f1f7f4;
+  --surface: #ffffff;
+  --sunken: #e3eee9;
+  --ink: #0f2f29;
+  --muted: #48645c;
+  --line: #c9dbd4;
+  --leaf: #0f5747;
+  --leaf-hover: #0b4537;
+  --on-leaf: #ffffff;
+  --leaf-soft: #d8ebe3;
+  --brass: #83600f;
+  --brass-soft: #f6eac9;
+  --tile: #1b6380;
+  --tile-soft: #d9ebf2;
+  --rose: #9c2c45;
+  --rose-soft: #f9e1e6;
+  color-scheme: light;
+}
+.dark {
+  --ground: #091b18;
+  --surface: #102824;
+  --sunken: #17352f;
+  --ink: #e8f3ef;
+  --muted: #a3beb6;
+  --line: #26483f;
+  --leaf: #6bcbad;
+  --leaf-hover: #8adabf;
+  --on-leaf: #06231c;
+  --leaf-soft: #17443a;
+  --brass: #e2bb63;
+  --brass-soft: #3b3215;
+  --tile: #86c9e3;
+  --tile-soft: #153b49;
+  --rose: #f29bae;
+  --rose-soft: #47202a;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-leaf: var(--leaf);
+  --color-leaf-hover: var(--leaf-hover);
+  --color-on-leaf: var(--on-leaf);
+  --color-leaf-soft: var(--leaf-soft);
+  --color-brass: var(--brass);
+  --color-brass-soft: var(--brass-soft);
+  --color-tile: var(--tile);
+  --color-tile-soft: var(--tile-soft);
+  --color-rose: var(--rose);
+  --color-rose-soft: var(--rose-soft);
+  --color-night: #0a3b31;
+  --color-night-deep: #072a23;
+  --color-gold: #d8ad4e;
+  --font-display: "El Messiri Variable", Georgia, serif;
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+  --font-quran: "Amiri Quran", "El Messiri Variable", serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  body { background: var(--ground); color: var(--ink); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); line-height: 1.18; font-weight: 600; text-wrap: balance; }
+  h1 { font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem); }
+  h2 { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem); }
+  h3 { font-size: 1.375rem; }
+  p { text-wrap: pretty; }
+  button:not(:disabled), select, summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: var(--gold, #d8ad4e); color: #0a2a23; }
+  input, select, textarea { font: inherit; color: inherit; }
+}
+
+@layer components {
+  .shell { width: min(100% - 2.5rem, 76rem); margin-inline: auto; }
+  .control { width: 100%; min-height: 3rem; border: 1px solid color-mix(in oklab, var(--muted) 65%, var(--line)); border-radius: 0.5rem; background: var(--surface); padding: 0.65rem 0.875rem; }
+  .control:focus-visible { outline-offset: 0; border-color: var(--leaf); border-radius: 0.5rem; }
+  .control[aria-invalid="true"] { border-color: var(--rose); }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 0.75rem; }
+  .textlink { color: var(--leaf); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+  .textlink:hover { text-decoration-thickness: 2px; }
+  .arch { border-radius: 50cqw 50cqw 0.75rem 0.75rem; }
+
+  .article h2 { margin: 2.25rem 0 0.75rem; font-size: 1.625rem; }
+  .article h3 { margin: 1.75rem 0 0.5rem; }
+  .article p, .article ul, .article ol { margin: 0 0 1.125rem; }
+  .article ul { list-style: disc; padding-left: 1.35rem; }
+  .article ol { list-style: decimal; padding-left: 1.35rem; }
+  .article li { margin-bottom: 0.4rem; }
+  .article a { color: var(--leaf); text-decoration: underline; text-underline-offset: 0.2em; }
+  .article blockquote { border-inline-start: 3px solid var(--gold, #d8ad4e); padding-inline-start: 1.1rem; color: var(--muted); margin: 1.5rem 0; }
+  .article img { border-radius: 0.75rem; margin: 1.5rem 0; }
+}
+
+dialog::backdrop { background: rgb(4 22 18 / 0.62); }
+dialog[open] { animation: rise 0.18s ease-out; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  :root, .dark { --ground: #fff; --surface: #fff; --sunken: #f3f3f3; --ink: #000; --muted: #333; --line: #bbb; --leaf: #0a3b31; --leaf-soft: #e8f0ed; --brass: #5c430a; --brass-soft: #f4ecd6; }
+  body { font-size: 9.5pt; line-height: 1.3; }
+  .print-tight td, .print-tight th { padding-block: 1.5pt !important; }
+  @page { margin: 12mm; }
+}
